@@ -15,7 +15,7 @@ Go 테스트 코드를 열어 보면 거의 다 `tests := []struct{...}` 로 시
 | 궁금했던 것 | Go 테스트는 왜 다 표(struct 슬라이스)로 짜? |
 | 한 줄 답 | Go에는 `@dataProvider` 같은 어노테이션이 없어서, 테스트 케이스를 struct 슬라이스로 적고 for문과 `t.Run` 으로 돌리는 게 그 역할을 해요. 케이스 추가가 표에 한 줄 넣는 걸로 끝나요. |
 | 정리한 날 | 2026-11-04 |
-| 같이 볼 글 | Go 학습 내용 · [02. goroutine](02-goroutine-spring.md) · [03. PHP 7.4와 문법 차이](03-php-문법차이.md) · [05. gin으로 API 만들기](05-gin-api.md) |
+| 같이 볼 글 | Go 학습 내용 · [02. goroutine](02-goroutine-spring.md) · [03. PHP 7.4와 문법 차이](03-php-문법차이.md) · [05. gin으로 API 만들기](05-gin-api.md) · [08. 메모리와 운영 지표](08-메모리-운영지표.md) · [10. 테스트 파일 위치와 배포](10-테스트-파일-위치.md) |
 
 ## 01. 한 줄 답: 어노테이션 대신 "표 + for문"이에요
 
@@ -821,9 +821,9 @@ for _, tc := range tests {
 
 ## 12. 참고한 글
 
-- [Go 테스트 코드 작성 및 실행](https://devocean.sk.com/experts/techBoardDetail.do?ID=163605) — SK DEVOCEAN. `_test.go` 규칙, 테이블 주도 테스트로 중복 줄이기
-- [TDD로 배우는 Golang](https://velog.io/@tmdgh0221/TDD%EB%A1%9C-%EB%B0%B0%EC%9A%B0%EB%8A%94-Golang) — velog. `t.Run`, `t.Helper`, 익명 struct 슬라이스, `reflect.DeepEqual`
-- [GO Test code - 1일차 테스트 코드 작성, coverage 확인 방법](https://velog.io/@chappi/GO-Test-code-1%EC%9D%BC%EC%B0%A8-golang%EC%97%90%EC%84%9C-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%9E%91%EC%84%B1-coverage-%ED%99%95%EC%9D%B8-%EB%B0%A9%EB%B2%95) — velog. `-cover`, `-coverprofile`, `go tool cover -html`
-- [Golang 프로젝트에 TDD 도입하기](https://golangkorea.github.io/post/tdd-with-golang/) — Golang Korea. `httptest` 로 핸들러 테스트하기
-- [Go 테스트 자동화: Unit 테스트부터 Integration 테스트까지](https://devocean.sk.com/blog/techBoardDetail.do?ID=167575&boardType=techBlog) — SK DEVOCEAN. testify assert/mock, 테스트 옵션
-- [\[Golang\] go 1.22](https://velog.io/@excellent/Golang-go-1.22) — velog. 1.22에서 for문 변수가 반복마다 새로 생기게 바뀐 내용
+- [Go 테스트 코드 작성 및 실행](https://devocean.sk.com/experts/techBoardDetail.do?ID=163605) - SK DEVOCEAN. `_test.go` 규칙, 테이블 주도 테스트로 중복 줄이기
+- [TDD로 배우는 Golang](https://velog.io/@tmdgh0221/TDD%EB%A1%9C-%EB%B0%B0%EC%9A%B0%EB%8A%94-Golang) - velog. `t.Run`, `t.Helper`, 익명 struct 슬라이스, `reflect.DeepEqual`
+- [GO Test code - 1일차 테스트 코드 작성, coverage 확인 방법](https://velog.io/@chappi/GO-Test-code-1%EC%9D%BC%EC%B0%A8-golang%EC%97%90%EC%84%9C-%ED%85%8C%EC%8A%A4%ED%8A%B8-%EC%BD%94%EB%93%9C-%EC%9E%91%EC%84%B1-coverage-%ED%99%95%EC%9D%B8-%EB%B0%A9%EB%B2%95) - velog. `-cover`, `-coverprofile`, `go tool cover -html`
+- [Golang 프로젝트에 TDD 도입하기](https://golangkorea.github.io/post/tdd-with-golang/) - Golang Korea. `httptest` 로 핸들러 테스트하기
+- [Go 테스트 자동화: Unit 테스트부터 Integration 테스트까지](https://devocean.sk.com/blog/techBoardDetail.do?ID=167575&boardType=techBlog) - SK DEVOCEAN. testify assert/mock, 테스트 옵션
+- [\[Golang\] go 1.22](https://velog.io/@excellent/Golang-go-1.22) - velog. 1.22에서 for문 변수가 반복마다 새로 생기게 바뀐 내용

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """기술 메모 body.html(#memo) → Notion-flavored Markdown.
 
-사용: html2notion.py <body.html> [--wiki-base URL]  → stdout
+사용: html2notion.py <body.html> [--wiki-base URL] [--link-map JSON] [--no-footer]  → stdout
 위키 내부 링크(/confluence/...)는 --wiki-base 를 붙여 절대 주소로 바꾼다.
+공개 저장소용: --link-map '{"pageId": "상대경로.md"}' 를 주면 위키 링크를 그 경로로 바꾸고,
+맵에 없는 위키 링크는 글자만 남긴다(사내 주소를 내보내지 않는다). --no-footer 는 푸터(소속·이름)를 뺀다.
 SVG 그림은 옮기지 않고 .claim / .notes 텍스트만 남긴다.
 """
 import argparse
 import html
+import json
 import re
 import sys
 from html.parser import HTMLParser
@@ -53,8 +56,10 @@ def text_of(n):
 
 
 class Conv:
-    def __init__(self, wiki_base):
+    def __init__(self, wiki_base, link_map=None, footer=True):
         self.wiki = wiki_base.rstrip("/")
+        self.link_map = link_map
+        self.footer = footer
 
     # ---------- inline ----------
     def inline(self, n, in_table=False):
@@ -80,9 +85,14 @@ class Conv:
                     out.append(f"**{inner}**" if inner else "")
             elif k.tag == "a":
                 href = k.attrs.get("href", "")
+                label = self.inline(k, in_table).strip().replace("[", "\\[").replace("]", "\\]")
+                if href.startswith("/") and self.link_map is not None:
+                    m = re.search(r"pageId=(\d+)", href)
+                    target = self.link_map.get(m.group(1)) if m else None
+                    out.append(f"[{label}]({target})" if target else label)
+                    continue
                 if href.startswith("/"):
                     href = self.wiki + href
-                label = self.inline(k, in_table).strip().replace("[", "\\[").replace("]", "\\]")
                 out.append(f"[{label}]({href})")
             elif k.tag == "br":
                 out.append("<br />" if in_table else " ")
@@ -119,6 +129,8 @@ class Conv:
         if t == "section":
             return self.section(n)
         if t == "footer":
+            if not self.footer:
+                return ""
             return f'<span color="gray">{self.inline(n).strip()}</span>'
         if "sec-head" in c:
             return ""
@@ -279,12 +291,14 @@ def guess_lang(code):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("body")
-    ap.add_argument("--wiki-base", default="https://wiki.mailplug.co.kr")
+    ap.add_argument("--wiki-base", default="")
+    ap.add_argument("--link-map", help='공개용: {"pageId": "상대경로.md"} JSON')
+    ap.add_argument("--no-footer", action="store_true")
     a = ap.parse_args()
     t = Tree()
     t.feed(open(a.body, encoding="utf-8").read())
     memo = t.root
-    conv = Conv(a.wiki_base)
+    conv = Conv(a.wiki_base, json.loads(a.link_map) if a.link_map else None, not a.no_footer)
     md = conv.blocks(memo)
     md = re.sub(r"\n{3,}", "\n\n", md).strip() + "\n"
     sys.stdout.write(md)
