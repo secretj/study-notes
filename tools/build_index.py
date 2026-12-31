@@ -29,6 +29,7 @@ DEFAULT_TOPICS = {  # 폴더: (표시 이름, 묶음)
     "comp3500-algorithm": ("COMP3500: 알고리듬 및 자료구조 (Java)", "기초"),
     "oracle": ("오라클 ORACLE", "기초"),
     "info-processing-engineer": ("정보처리기사", "기초"),
+    "ai": ("AI 활용", "도구"),
     "github": ("Github", "도구"),
     "jenkins": ("젠킨스 Jenkins", "도구"),
     "project-nplit": ("프로젝트 NPLIT", "프로젝트·업무"),

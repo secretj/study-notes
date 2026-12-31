@@ -1,5 +1,9 @@
 {
   "topics": {
+    "ai": {
+      "name": "AI 활용",
+      "group": "도구"
+    },
     "codeigniter4": {
       "name": "CodeIgniter4",
       "group": "프레임워크"
@@ -74,6 +78,16 @@
     }
   },
   "pages": [
+    {
+      "path": "ai/01-AI에게-일-맡기는-구조.md",
+      "title": "01. AI에게 일을 맡기려면 무엇을 갖춰야 할까?",
+      "date": "2026-12-31",
+      "tags": [
+        "AI",
+        "자동화",
+        "프롬프트"
+      ]
+    },
     {
       "path": "codeigniter4/01-쿼리 빌더.md",
       "title": "쿼리 빌더",
